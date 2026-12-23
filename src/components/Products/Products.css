@@ -17,38 +17,6 @@
   gap: 12px;
 }
 
-/* 5. 검색창 */
-.search-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 325px;
-  height: 42px;
-  padding: 0 16px;
-  background-color: var(--coolgrey-100);
-  border-radius: 12px;
-}
-
-.search-form img {
-  width: 24px;
-  height: 24px;
-}
-
-.product-search {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  font-size: 16px;
-  font-weight: 400;
-  width: 100%;
-  color: var(--secondary-800);
-  background-color: transparent;
-}
-
-.product-search::placeholder {
-  color: var(--secondary-400);
-}
-
 /* 6. 상품 등록 버튼 */
 .post-product-button {
   display: flex;
@@ -148,9 +116,6 @@
     grid-template-columns: repeat(3, 1fr);
     column-gap: 16px;
   }
-  .search-form {
-    width: 242px;
-  }
 }
 
 /* 11. Mobile 반응형 */
@@ -158,13 +123,6 @@
   .product-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 8px;
-  }
-
-  .search-form {
-    width: 100%;
-    grid-column: 1 / 3; /*검색창이 1,2컬럼 차지*/
-    grid-row: 2;
-    min-width: 0;
   }
 
   .product-toolbar {

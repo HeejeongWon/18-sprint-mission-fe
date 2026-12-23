@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { getProducts } from "../../api/products.js";
 import ProductCard from "../ProductCard/ProductCard.jsx";
 import Pagination from "../Pagination/Pagination.jsx";
+import SearchForm from "../SearchForm/SearchForm.jsx";
 
-import searchIcon from "../../assets/icons/search.svg";
 import arrowDown from "../../assets/icons/arrow_down.svg";
 
 import sortIcon from "../../assets/icons/sort.svg";
@@ -16,8 +16,6 @@ function Products({ pageSize, page, setPage }) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   // 4. 정렬기준 상태
   const [orderBy, setOrderBy] = useState("recent");
-  // 5. 검색창 입력 중인 값 *글자를 입력할 때마다 API를 호출하지 않고 Enter를 눌렀을 때만 검색하기 위해 따로.
-  const [searchInput, setSearchInput] = useState("");
   // 6. 검색에 사용될 키워드
   const [keyword, setKeyword] = useState("");
 
@@ -53,10 +51,9 @@ function Products({ pageSize, page, setPage }) {
     setPage(1); // 아무 페이지에서 검색해도 검색 후 결과가 페이지 1에서 보여주게.
   }
 
-  // 5. 상품 등록 버튼
-  function handleSubmit(e) {
-    e.preventDefault(); // 새창 열기 방지
-    setKeyword(searchInput.trim()); //인풋창값을 공백제거후 키워드에 저장.
+  // 5. 상품 검색
+  function handleSearch(value) {
+    setKeyword(value); //인풋값을 키워드로
     setPage(1); // 아무 페이지에서 검색해도 검색 후 결과가 페이지 1에서 보여주게.
   }
 
@@ -67,16 +64,7 @@ function Products({ pageSize, page, setPage }) {
         <h2 className="section-title">판매 중인 상품</h2>
         <div className="product-controls">
           {/* 검색창 */}
-          <form className="search-form" onSubmit={handleSubmit}>
-            <img src={searchIcon} alt="" />
-            <input
-              type="search"
-              placeholder="검색할 상품을 입력해주세요"
-              className="product-search"
-              value={searchInput} //검색창에 표시되는 값이 input의 value
-              onChange={(e) => setSearchInput(e.target.value)} //변화발생한 이벤트의 객체 e 에다가 이벤트 발생한 타겟요소의 문자열 값을 state에 저장.
-            />
-          </form>
+          <SearchForm onSearch={handleSearch} />
 
           {/* 등록버튼 */}
           <button className="post-product-button">상품 등록하기</button>
