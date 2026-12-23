@@ -1,0 +1,48 @@
+/* 3. 개별 상품 카드 */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.product-image {
+  border-radius: 16px;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  background-color: var(--secondary-200);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap; /*줄바꿈 금지*/
+  overflow: hidden; /*긴 상품명 안 보임*/
+  text-overflow: ellipsis; /*긴 상품명...*/
+}
+
+.product-price {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--secondary-800);
+}
+
+.heart-count {
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--secondary-600);
+  align-items: center;
+}
+

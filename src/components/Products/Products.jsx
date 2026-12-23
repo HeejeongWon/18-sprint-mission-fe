@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { getProducts } from "../../api/products.js";
+import ProductCard from "../ProductCard/ProductCard.jsx";
 
-import blankHeart from "../../assets/icons/blank_heart.svg";
-import filledHeart from "../../assets/icons/filled_heart.svg";
 import searchIcon from "../../assets/icons/search.svg";
 import arrowDown from "../../assets/icons/arrow_down.svg";
 import arrowLeft from "../../assets/icons/arrow_left.svg";
@@ -133,26 +132,8 @@ function Products({ pageSize, page, setPage }) {
       </div>
       <div className="product-list">
         {products.map((product) => (
-          <div className="product-card" key={product.id}>
-            <img
-              className="product-image"
-              src={product.images[0]}
-              alt={product.name}
-            />
-            <div className="product-info">
-              <h3 className="product-name"> {product.name} </h3>
-              <p className="product-price">
-                {product.price.toLocaleString("ko-KR")}원{" "}
-              </p>
-              <div className="heart-count">
-                <img
-                  src={product.isFavorite ? filledHeart : blankHeart}
-                  alt="좋아요"
-                />
-                <span> {product.favoriteCount} </span>{" "}
-              </div>
-            </div>
-          </div>
+          // 프로덕트카드 콤포넌트
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
       {/* 페이지네이션 */}
