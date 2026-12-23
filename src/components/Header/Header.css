@@ -1,0 +1,122 @@
+/* 기존 헤더 컨테이너 및 로고 스타일 유지 */
+
+/* 헤더 기본 스타일 - Desktop */
+header {
+  position: fixed;
+  top: 0;
+
+  width: 100%;
+  height: 68px;
+  padding: 0px 200px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: var(--white);
+  border-bottom: 1px solid var(--header-border);
+  z-index: 100;
+}
+
+/* 헤더 컨테이너 */
+.header-container {
+  width: 100%;
+  max-width: 1920px;
+  height: 100%;
+  background-color: var(--white);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* 헤더 로고 */
+.header-logo img {
+  width: 153px;
+  height: 51px;
+  display: block;
+}
+
+.header-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.header-nav a {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-600);
+  line-height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 21px 15px;
+}
+
+/* 로그인 버튼 */
+.login a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 88px;
+  height: 42px;
+
+  background-color: var(--primary-100);
+  color: var(--coolgrey-100);
+  line-height: 26px;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login a:hover {
+  background-color: var(--primary-200);
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 1199px) {
+  header {
+    padding: 0px 24px;
+  }
+
+  .header-left {
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 743px) {
+  header {
+    height: 70px;
+    padding: 0 16px;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .header-logo img {
+    width: 81px;
+    height: 40px;
+  }
+  .header-nav ul {
+    gap: 8px;
+  }
+
+  .header-nav a {
+    padding: 22px 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
