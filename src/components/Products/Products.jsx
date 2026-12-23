@@ -3,19 +3,17 @@ import { getProducts } from "../../api/products.js";
 import ProductCard from "../ProductCard/ProductCard.jsx";
 import Pagination from "../Pagination/Pagination.jsx";
 import SearchForm from "../SearchForm/SearchForm.jsx";
+import SortDropdown from "../SortDropdown/SortDropdown.jsx";
 
-import arrowDown from "../../assets/icons/arrow_down.svg";
-
-import sortIcon from "../../assets/icons/sort.svg";
 import "./Products.css";
 
 function Products({ pageSize, page, setPage }) {
   // 2.판매 중인 상품 배열 상태
   const [products, setProducts] = useState([]);
-  // 3. 드롭다운 토글 상태
-  const [isSortOpen, setIsSortOpen] = useState(false);
+
   // 4. 정렬기준 상태
   const [orderBy, setOrderBy] = useState("recent");
+
   // 6. 검색에 사용될 키워드
   const [keyword, setKeyword] = useState("");
 
@@ -39,15 +37,9 @@ function Products({ pageSize, page, setPage }) {
     fetchProducts();
   }, [page, pageSize, orderBy, keyword]);
 
-  // 3. 드롭다운 토글
-  function handleSortToggle() {
-    setIsSortOpen((prev) => !prev);
-  }
-
   // 4. 드롭다운 상태
   function handleSortChange(value) {
     setOrderBy(value);
-    setIsSortOpen(false); // 선택완료후 드롭다운 닫기
     setPage(1); // 아무 페이지에서 검색해도 검색 후 결과가 페이지 1에서 보여주게.
   }
 
@@ -70,41 +62,7 @@ function Products({ pageSize, page, setPage }) {
           <button className="post-product-button">상품 등록하기</button>
 
           {/* 정렬 드롭다운 */}
-          <div className="sort-dropdown">
-            <button
-              type="button"
-              className="sort-button"
-              onClick={handleSortToggle}
-              aria-expanded={isSortOpen}
-              aria-label="상품정렬"
-            >
-              <span>{orderBy === "recent" ? "최신순" : "좋아요순"}</span>
-              <img className="sort-arrow" src={arrowDown} alt="" />
-              <img className="sort-mobile" src={sortIcon} alt="" />
-            </button>
-
-            {/* 드롭다운 목록 {조건 && (화면에 표시할 JSX)} */}
-            {isSortOpen && (
-              <ul className="sort-options">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleSortChange("recent")}
-                  >
-                    <span>최신순</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleSortChange("favorite")}
-                  >
-                    <span>좋아요순</span>
-                  </button>
-                </li>
-              </ul>
-            )}
-          </div>
+          <SortDropdown orderBy={orderBy} onSortChange={handleSortChange} />
         </div>
       </div>
       <div className="product-list">
