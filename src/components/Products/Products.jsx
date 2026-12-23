@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { getProducts } from "../../api/products.js";
 import ProductCard from "../ProductCard/ProductCard.jsx";
+import Pagination from "../Pagination/Pagination.jsx";
 
 import searchIcon from "../../assets/icons/search.svg";
 import arrowDown from "../../assets/icons/arrow_down.svg";
-import arrowLeft from "../../assets/icons/arrow_left.svg";
-import arrowRight from "../../assets/icons/arrow_right.svg";
+
 import sortIcon from "../../assets/icons/sort.svg";
 import "./Products.css";
 
@@ -25,17 +25,6 @@ function Products({ pageSize, page, setPage }) {
   const [totalCount, setTotalCount] = useState(0);
   // 10. 전체 페이지갯수
   const totalPages = Math.ceil(totalCount / pageSize); //소수점이하 올림처리한 숫자
-  // 11. 페이지네이션 버튼 갯수
-  const pageGroupSize = 5;
-  // 12. 페이지,그룹,첫페이지,마지막페이지 계산
-  const pageGroup = Math.ceil(page / pageGroupSize);
-  const startPage = (pageGroup - 1) * pageGroupSize + 1;
-  const endPage = Math.min(pageGroup * pageGroupSize, totalPages);
-  // 13. 페이지 번호 배열 생성
-  const pageNumbers = [];
-  for (let i = startPage; i <= endPage; i++) {
-    pageNumbers.push(i);
-  }
 
   // 2.판매중인 상품 조회
   useEffect(() => {
@@ -137,36 +126,7 @@ function Products({ pageSize, page, setPage }) {
         ))}
       </div>
       {/* 페이지네이션 */}
-
-      <div className="pagination">
-        {/* 이전페이지 버튼 */}
-        <button
-          type="button"
-          onClick={() => setPage(page - 1)}
-          disabled={page === 1}
-        >
-          <img src={arrowLeft} alt="이전 페이지" />
-        </button>
-        {/* 페이지 번호 배열 */}
-        {pageNumbers.map((number) => (
-          <button
-            type="button"
-            className={page === number ? "active" : ""}
-            key={number}
-            onClick={() => setPage(number)}
-          >
-            {number}
-          </button>
-        ))}
-        {/* 다음페이지 버튼 */}
-        <button
-          type="button"
-          onClick={() => setPage(page + 1)}
-          disabled={page >= totalPages}
-        >
-          <img src={arrowRight} alt="다음 페이지" />
-        </button>
-      </div>
+      <Pagination page={page} setPage={setPage} totalPages={totalPages} />
     </section>
   );
 }
