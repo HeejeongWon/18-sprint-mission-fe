@@ -1,0 +1,27 @@
+.best-products {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 2. 베스트 목록 Grid */
+.best-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Tablet 반응형 */
+@media (max-width: 1199px) {
+  .best-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Mobile 반응형 */
+@media (max-width: 743px) {
+  .best-list {
+    grid-template-columns: 1fr;
+  }
+}

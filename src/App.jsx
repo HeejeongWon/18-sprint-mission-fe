@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { getProducts } from "./api/products.js";
 
+import "./App.css";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+import BestProducts from "./components/BestProducts/BestProducts.jsx";
+
 import blankHeart from "./assets/icons/blank_heart.svg";
 import filledHeart from "./assets/icons/filled_heart.svg";
 import searchIcon from "./assets/icons/search.svg";
@@ -10,7 +13,6 @@ import arrowDown from "./assets/icons/arrow_down.svg";
 import arrowLeft from "./assets/icons/arrow_left.svg";
 import arrowRight from "./assets/icons/arrow_right.svg";
 import sortIcon from "./assets/icons/sort.svg";
-import "./App.css";
 
 function App() {
   // 1.베스트 상품 배열 상태
@@ -134,33 +136,7 @@ function App() {
       <main>
         <div className="main-container">
           {/* 베스트 상품 */}
-          <section className="best-products">
-            <h2 className="section-title">베스트 상품</h2>
-            <div className="best-list">
-              {bestProducts.map((product) => (
-                <div className="product-card" key={product.id}>
-                  <img
-                    className="product-image"
-                    src={product.images[0]}
-                    alt={product.name}
-                  />
-                  <div className="product-info">
-                    <h3 className="product-name"> {product.name} </h3>
-                    <p className="product-price">
-                      {product.price.toLocaleString("ko-KR")}원
-                    </p>
-                    <div className="heart-count">
-                      <img
-                        src={product.isFavorite ? filledHeart : blankHeart}
-                        alt="좋아요"
-                      />
-                      <span> {product.favoriteCount} </span>{" "}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          <BestProducts bestProducts={bestProducts} />
 
           <section className="products">
             <div className="product-toolbar">

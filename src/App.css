@@ -24,19 +24,12 @@ main {
   gap: 40px;
 }
 
-.best-products,
 .products {
   display: flex;
   flex-direction: column;
+   gap: 24px;
 }
 
-.best-products {
-  gap: 16px;
-}
-
-.products {
-  gap: 24px;
-}
 
 .section-title {
   font-size: 20px;
@@ -45,12 +38,7 @@ main {
   color: var(--secondary-900);
 }
 
-/* 2. 베스트 목록 Grid */
-.best-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
+
 
 /* 3. 개별 상품 카드 */
 .product-card {
