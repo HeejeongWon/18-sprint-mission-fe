@@ -1,8 +1,29 @@
+import { useState, useEffect } from "react";
+import { getProducts } from "../../api/products.js";
+
 import blankHeart from "../../assets/icons/blank_heart.svg";
 import filledHeart from "../../assets/icons/filled_heart.svg";
 import "./BestProducts.css";
 
-function BestProducts({ bestProducts }) {
+function BestProducts({ isMobile, isTablet }) {
+  // 1.베스트 상품 배열 상태
+  const [bestProducts, setBestProducts] = useState([]);
+  // 8-4 베스트 상품 갯수 결정
+  const bestPageSize = isMobile ? 1 : isTablet ? 2 : 4;
+
+  //1.베스트 상품 조회
+  useEffect(() => {
+    async function fetchBestProducts() {
+      const data = await getProducts({
+        page: 1,
+        pageSize: bestPageSize,
+        orderBy: "favorite",
+      });
+      setBestProducts(data.list);
+    }
+    fetchBestProducts();
+  }, [bestPageSize]);
+
   return (
     <section className="best-products">
       <h2 className="section-title">베스트 상품</h2>
