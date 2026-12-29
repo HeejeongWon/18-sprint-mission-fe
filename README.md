@@ -1,19 +1,39 @@
-# React + Vite
+# 스프린트 미션 4 - 판다마켓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 기본 요구사항
 
-Currently, two official plugins are available:
+### 공통
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [x] GitHub에 스프린트 미션 PR 생성
+- [x] React를 사용하여 구현
 
-## React Compiler
+### 중고마켓 페이지
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- [x] PC, Tablet, Mobile 반응형 중고마켓 페이지 구현
+- [x] 기본 경로(`/`)에 중고마켓 페이지 구현
+- [x] 랜딩 페이지와 동일한 스타일의 네비게이션 바 및 푸터 구현
+- [x] GET `/products` API를 활용한 상품 데이터 조회
+  - [x] 상품 목록 페이지네이션 구현
+  - [x] 드롭다운을 통한 최신순 및 좋아요순 정렬
+  - [x] 상품 목록 검색 기능 구현
+- [x] `favorite` 정렬 기준을 활용한 베스트 상품 조회
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## 심화 요구사항
 
-## Expanding the ESLint configuration
+### 공통
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [x] 커스텀 Hook 구현 및 활용
+  - useMediaQuery
+  - useProducts
+
+### 중고마켓 페이지
+
+- [x] 상품 카드 반응형 구현
+
+| 구분 | Desktop | Tablet | Mobile |
+|---|---|---|---|
+| 베스트 상품 | 4열 | 2열 | 1열 |
+| 전체 상품 | 5열 | 3열 | 2열 |
+
+- [x] 반응형 페이지네이션 구현
+  - 화면 크기에 따라 서버에 요청하는 `pageSize` 변경
